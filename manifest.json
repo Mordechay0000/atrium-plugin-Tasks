@@ -1,0 +1,57 @@
+{
+  "id": "tasks",
+  "name": {"he": "מטלות", "en": "Tasks"},
+  "version": "1.0.0",
+  "runtime": "python",
+  "entry": "main.py",
+  "icon": "check",
+  "author": "Atrium",
+  "description": {
+    "he": "רשימות של דברים לעשות, משותפות לבית או פרטיות. מטלה עם תאריך היא רגע שהבית יכול לפעול בו: אוטומציה יכולה לחכות שמטלה תגיע למועד, תתווסף או תסומן כבוצעה, ויכולה להוסיף מטלה או לסמן אחת.",
+    "en": "Lists of things to do, shared by the household or private. A task with a date is a moment the house can act on: an automation can wait for a task to fall due, be added or be ticked off, and can add one or tick one off."
+  },
+  "permissions": [],
+  "screens": [
+    {"key": "board", "label": {"he": "מטלות", "en": "Tasks"}, "icon": "check"}
+  ],
+  "cards": [
+    {"key": "list", "label": {"he": "רשימת מטלות", "en": "Task list"}, "description": {"he": "רשימה אחת, עם תיבה להוספה.", "en": "One list, with a box to add to it."}},
+    {"key": "today", "label": {"he": "מטלות להיום", "en": "Today's tasks"}, "description": {"he": "מה שצריך לעשות היום או שכבר באיחור, מכל הרשימות.", "en": "What is due today or late, from every list."}}
+  ],
+  "search": {"action": "search"},
+  "actions": [
+    {"key": "board", "label": {"he": "המטלות", "en": "Tasks"}, "audience": "members"},
+    {"key": "list", "label": {"he": "רשימת מטלות", "en": "Task list"}, "audience": "members"},
+    {"key": "today", "label": {"he": "מטלות להיום", "en": "Today's tasks"}, "audience": "members"},
+    {"key": "open", "label": {"he": "פתיחת מטלה", "en": "Open a task"}, "audience": "members"},
+    {"key": "add", "label": {"he": "הוספת מטלה", "en": "Add a task"}, "audience": "members"},
+    {"key": "toggle", "label": {"he": "סימון כבוצעה", "en": "Tick off"}, "audience": "members"},
+    {"key": "edit", "label": {"he": "שינוי מטלה", "en": "Change a task"}, "audience": "members"},
+    {"key": "lists", "label": {"he": "ניהול רשימות", "en": "Manage lists"}, "audience": "members"},
+    {"key": "search", "label": {"he": "חיפוש במטלות", "en": "Search tasks"}, "audience": "members"},
+    {
+      "key": "add_task",
+      "label": {"he": "להוסיף מטלה", "en": "Add a task"},
+      "description": {"he": "מאוטומציה או מתזמון: מוסיף מטלה לרשימה. הכותרת יכולה להכיל ערך חי.", "en": "From an automation or schedule: adds a task to a list. The title may hold a live value."},
+      "fields": [
+        {"key": "title", "type": "text", "label": {"he": "כותרת", "en": "Title"}, "required": true},
+        {"key": "list_id", "type": "text", "label": {"he": "רשימה (ריק: הראשונה)", "en": "List (empty: the first)"}},
+        {"key": "due_date", "type": "text", "label": {"he": "מועד: today, tomorrow, +3 או תאריך", "en": "Due: today, tomorrow, +3 or a date"}},
+        {"key": "due_time", "type": "time", "label": {"he": "שעה", "en": "Time"}},
+        {"key": "notes", "type": "textarea", "label": {"he": "הערה", "en": "Notes"}}
+      ]
+    },
+    {
+      "key": "complete_task",
+      "label": {"he": "לסמן מטלה כבוצעה", "en": "Mark a task done"},
+      "fields": [
+        {"key": "task_id", "type": "text", "label": {"he": "המטלה (אפשר {{ trigger.task_id }})", "en": "Task (may be {{ trigger.task_id }})"}, "required": true}
+      ]
+    }
+  ],
+  "triggers": [
+    {"key": "due", "label": {"he": "מטלה הגיעה למועד", "en": "A task fell due"}, "fields": [{"key": "list_id", "type": "text", "label": {"he": "רק ברשימה", "en": "Only on list"}}, {"key": "assignee_id", "type": "text", "label": {"he": "רק של", "en": "Only for"}}]},
+    {"key": "created", "label": {"he": "נוספה מטלה", "en": "A task was added"}, "fields": [{"key": "list_id", "type": "text", "label": {"he": "רק ברשימה", "en": "Only on list"}}]},
+    {"key": "completed", "label": {"he": "מטלה סומנה כבוצעה", "en": "A task was ticked off"}, "fields": [{"key": "list_id", "type": "text", "label": {"he": "רק ברשימה", "en": "Only on list"}}, {"key": "assignee_id", "type": "text", "label": {"he": "רק של", "en": "Only for"}}]}
+  ]
+}
