@@ -1,7 +1,10 @@
 {
   "id": "tasks",
-  "name": {"he": "מטלות", "en": "Tasks"},
-  "version": "1.0.0",
+  "name": {
+    "he": "מטלות",
+    "en": "Tasks"
+  },
+  "version": "1.1.0",
   "runtime": "python",
   "entry": "main.py",
   "icon": "check",
@@ -12,46 +15,339 @@
   },
   "permissions": [],
   "screens": [
-    {"key": "board", "label": {"he": "מטלות", "en": "Tasks"}, "icon": "check"}
+    {
+      "key": "board",
+      "label": {
+        "he": "מטלות",
+        "en": "Tasks"
+      },
+      "icon": "check"
+    }
   ],
   "cards": [
-    {"key": "list", "label": {"he": "רשימת מטלות", "en": "Task list"}, "description": {"he": "רשימה אחת, עם תיבה להוספה.", "en": "One list, with a box to add to it."}},
-    {"key": "today", "label": {"he": "מטלות להיום", "en": "Today's tasks"}, "description": {"he": "מה שצריך לעשות היום או שכבר באיחור, מכל הרשימות.", "en": "What is due today or late, from every list."}}
+    {
+      "key": "list",
+      "label": {
+        "he": "רשימת מטלות",
+        "en": "Task list"
+      },
+      "description": {
+        "he": "רשימה אחת, עם תיבה להוספה.",
+        "en": "One list, with a box to add to it."
+      }
+    },
+    {
+      "key": "today",
+      "label": {
+        "he": "מטלות להיום",
+        "en": "Today's tasks"
+      },
+      "description": {
+        "he": "מה שצריך לעשות היום או שכבר באיחור, מכל הרשימות.",
+        "en": "What is due today or late, from every list."
+      }
+    }
   ],
-  "search": {"action": "search"},
+  "search": {
+    "action": "search"
+  },
   "actions": [
-    {"key": "board", "label": {"he": "המטלות", "en": "Tasks"}, "audience": "members"},
-    {"key": "list", "label": {"he": "רשימת מטלות", "en": "Task list"}, "audience": "members"},
-    {"key": "today", "label": {"he": "מטלות להיום", "en": "Today's tasks"}, "audience": "members"},
-    {"key": "open", "label": {"he": "פתיחת מטלה", "en": "Open a task"}, "audience": "members"},
-    {"key": "add", "label": {"he": "הוספת מטלה", "en": "Add a task"}, "audience": "members"},
-    {"key": "toggle", "label": {"he": "סימון כבוצעה", "en": "Tick off"}, "audience": "members"},
-    {"key": "edit", "label": {"he": "שינוי מטלה", "en": "Change a task"}, "audience": "members"},
-    {"key": "lists", "label": {"he": "ניהול רשימות", "en": "Manage lists"}, "audience": "members"},
-    {"key": "search", "label": {"he": "חיפוש במטלות", "en": "Search tasks"}, "audience": "members"},
+    {
+      "key": "board",
+      "label": {
+        "he": "המטלות",
+        "en": "Tasks"
+      },
+      "audience": "members"
+    },
+    {
+      "key": "list",
+      "label": {
+        "he": "רשימת מטלות",
+        "en": "Task list"
+      },
+      "audience": "members"
+    },
+    {
+      "key": "today",
+      "label": {
+        "he": "מטלות להיום",
+        "en": "Today's tasks"
+      },
+      "audience": "members"
+    },
+    {
+      "key": "open",
+      "label": {
+        "he": "פתיחת מטלה",
+        "en": "Open a task"
+      },
+      "audience": "members"
+    },
+    {
+      "key": "add",
+      "label": {
+        "he": "הוספת מטלה",
+        "en": "Add a task"
+      },
+      "audience": "members"
+    },
+    {
+      "key": "toggle",
+      "label": {
+        "he": "סימון כבוצעה",
+        "en": "Tick off"
+      },
+      "audience": "members"
+    },
+    {
+      "key": "edit",
+      "label": {
+        "he": "שינוי מטלה",
+        "en": "Change a task"
+      },
+      "audience": "members"
+    },
+    {
+      "key": "lists",
+      "label": {
+        "he": "ניהול רשימות",
+        "en": "Manage lists"
+      },
+      "audience": "members"
+    },
+    {
+      "key": "search",
+      "label": {
+        "he": "חיפוש במטלות",
+        "en": "Search tasks"
+      },
+      "audience": "members"
+    },
+    {
+      "key": "agenda",
+      "label": {
+        "he": "המטלות הפתוחות",
+        "en": "Open tasks"
+      },
+      "audience": "members",
+      "description": {
+        "he": "המטלות הפתוחות של מי ששואל: כותרת, רשימה, מועד, אם באיחור. אפשר לבקש רשימה אחת.",
+        "en": "The asking person's open tasks: title, list, when due, whether late. Optionally one list by name."
+      },
+      "fields": [
+        {
+          "key": "list",
+          "type": "text",
+          "label": {
+            "he": "רשימה (שם, לא חובה)",
+            "en": "List name (optional)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "quick_add",
+      "label": {
+        "he": "הוספת מטלה במשפט",
+        "en": "Add a task in words"
+      },
+      "audience": "members",
+      "description": {
+        "he": "מוסיף מטלה ממשפט בעברית, כולל מועד כמו \"מחר 18:00\" או \"בעוד 3 ימים\".",
+        "en": "Adds a task from a sentence; a due time like \"מחר 18:00\" or \"tomorrow\" in the text is understood."
+      },
+      "fields": [
+        {
+          "key": "text",
+          "type": "text",
+          "label": {
+            "he": "המטלה",
+            "en": "The task"
+          },
+          "required": true
+        },
+        {
+          "key": "list",
+          "type": "text",
+          "label": {
+            "he": "רשימה (שם, לא חובה)",
+            "en": "List name (optional)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "mark_done",
+      "label": {
+        "he": "סימון מטלה",
+        "en": "Tick a task"
+      },
+      "audience": "members",
+      "description": {
+        "he": "מסמן מטלה כבוצעה לפי task_id מתוך agenda (או done=false כדי להחזיר).",
+        "en": "Marks a task done by its task_id from agenda (done=false puts it back)."
+      },
+      "fields": [
+        {
+          "key": "task_id",
+          "type": "text",
+          "label": {
+            "he": "מזהה המטלה",
+            "en": "Task id"
+          },
+          "required": true
+        },
+        {
+          "key": "done",
+          "type": "boolean",
+          "label": {
+            "he": "בוצעה",
+            "en": "Done"
+          }
+        }
+      ]
+    },
     {
       "key": "add_task",
-      "label": {"he": "להוסיף מטלה", "en": "Add a task"},
-      "description": {"he": "מאוטומציה או מתזמון: מוסיף מטלה לרשימה. הכותרת יכולה להכיל ערך חי.", "en": "From an automation or schedule: adds a task to a list. The title may hold a live value."},
+      "label": {
+        "he": "להוסיף מטלה",
+        "en": "Add a task"
+      },
+      "description": {
+        "he": "מאוטומציה או מתזמון: מוסיף מטלה לרשימה. הכותרת יכולה להכיל ערך חי.",
+        "en": "From an automation or schedule: adds a task to a list. The title may hold a live value."
+      },
       "fields": [
-        {"key": "title", "type": "text", "label": {"he": "כותרת", "en": "Title"}, "required": true},
-        {"key": "list_id", "type": "text", "label": {"he": "רשימה (ריק: הראשונה)", "en": "List (empty: the first)"}},
-        {"key": "due_date", "type": "text", "label": {"he": "מועד: today, tomorrow, +3 או תאריך", "en": "Due: today, tomorrow, +3 or a date"}},
-        {"key": "due_time", "type": "time", "label": {"he": "שעה", "en": "Time"}},
-        {"key": "notes", "type": "textarea", "label": {"he": "הערה", "en": "Notes"}}
+        {
+          "key": "title",
+          "type": "text",
+          "label": {
+            "he": "כותרת",
+            "en": "Title"
+          },
+          "required": true
+        },
+        {
+          "key": "list_id",
+          "type": "text",
+          "label": {
+            "he": "רשימה (ריק: הראשונה)",
+            "en": "List (empty: the first)"
+          }
+        },
+        {
+          "key": "due_date",
+          "type": "text",
+          "label": {
+            "he": "מועד: today, tomorrow, +3 או תאריך",
+            "en": "Due: today, tomorrow, +3 or a date"
+          }
+        },
+        {
+          "key": "due_time",
+          "type": "time",
+          "label": {
+            "he": "שעה",
+            "en": "Time"
+          }
+        },
+        {
+          "key": "notes",
+          "type": "textarea",
+          "label": {
+            "he": "הערה",
+            "en": "Notes"
+          }
+        }
       ]
     },
     {
       "key": "complete_task",
-      "label": {"he": "לסמן מטלה כבוצעה", "en": "Mark a task done"},
+      "label": {
+        "he": "לסמן מטלה כבוצעה",
+        "en": "Mark a task done"
+      },
       "fields": [
-        {"key": "task_id", "type": "text", "label": {"he": "המטלה (אפשר {{ trigger.task_id }})", "en": "Task (may be {{ trigger.task_id }})"}, "required": true}
+        {
+          "key": "task_id",
+          "type": "text",
+          "label": {
+            "he": "המטלה (אפשר {{ trigger.task_id }})",
+            "en": "Task (may be {{ trigger.task_id }})"
+          },
+          "required": true
+        }
       ]
     }
   ],
   "triggers": [
-    {"key": "due", "label": {"he": "מטלה הגיעה למועד", "en": "A task fell due"}, "fields": [{"key": "list_id", "type": "text", "label": {"he": "רק ברשימה", "en": "Only on list"}}, {"key": "assignee_id", "type": "text", "label": {"he": "רק של", "en": "Only for"}}]},
-    {"key": "created", "label": {"he": "נוספה מטלה", "en": "A task was added"}, "fields": [{"key": "list_id", "type": "text", "label": {"he": "רק ברשימה", "en": "Only on list"}}]},
-    {"key": "completed", "label": {"he": "מטלה סומנה כבוצעה", "en": "A task was ticked off"}, "fields": [{"key": "list_id", "type": "text", "label": {"he": "רק ברשימה", "en": "Only on list"}}, {"key": "assignee_id", "type": "text", "label": {"he": "רק של", "en": "Only for"}}]}
+    {
+      "key": "due",
+      "label": {
+        "he": "מטלה הגיעה למועד",
+        "en": "A task fell due"
+      },
+      "fields": [
+        {
+          "key": "list_id",
+          "type": "text",
+          "label": {
+            "he": "רק ברשימה",
+            "en": "Only on list"
+          }
+        },
+        {
+          "key": "assignee_id",
+          "type": "text",
+          "label": {
+            "he": "רק של",
+            "en": "Only for"
+          }
+        }
+      ]
+    },
+    {
+      "key": "created",
+      "label": {
+        "he": "נוספה מטלה",
+        "en": "A task was added"
+      },
+      "fields": [
+        {
+          "key": "list_id",
+          "type": "text",
+          "label": {
+            "he": "רק ברשימה",
+            "en": "Only on list"
+          }
+        }
+      ]
+    },
+    {
+      "key": "completed",
+      "label": {
+        "he": "מטלה סומנה כבוצעה",
+        "en": "A task was ticked off"
+      },
+      "fields": [
+        {
+          "key": "list_id",
+          "type": "text",
+          "label": {
+            "he": "רק ברשימה",
+            "en": "Only on list"
+          }
+        },
+        {
+          "key": "assignee_id",
+          "type": "text",
+          "label": {
+            "he": "רק של",
+            "en": "Only for"
+          }
+        }
+      ]
+    }
   ]
 }

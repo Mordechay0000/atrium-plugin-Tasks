@@ -148,3 +148,28 @@ def test_the_house_test_kit_finds_nothing_wrong():
 
     report = atrium_testkit.check(str(ROOT))
     assert report.ok, report.text()
+
+
+def test_the_assistant_reads_adds_and_ticks_as_the_person_asking(h):
+    app, as_, kept, said, _ = h
+    run(app.lists(as_("usr_a"), {"op": "create", "text": "קניות"}))
+    added = run(app.quick_add(as_("usr_a"), {"text": "לקנות חלב מחר 18:30", "list": "קניות"}))
+    assert added["title"] == "לקנות חלב" and added["list"] == "קניות" and "blocks" not in added
+    task_id = added["task_id"]
+    assert kept["tasks"][task_id]["due_date"] == "2026-12-09"
+
+    agenda = run(app.agenda(as_("usr_a"), {}))
+    assert [t["title"] for t in agenda["tasks"]] == ["לקנות חלב"] and agenda["tasks"][0]["list"] == "קניות"
+    assert run(app.agenda(as_("usr_a"), {"list": "אחרת"}))["open"] == 1, "a list it does not know: all of them"
+
+    # Private stays private for the assistant too.
+    list_id = next(iter(kept["lists"]))
+    run(app.lists(as_("usr_a"), {"op": "share", "list_id": list_id, "shared": False}))
+    assert run(app.agenda(as_("usr_b"), {}))["tasks"] == []
+    assert "אין מטלה" in run(app.mark_done(as_("usr_b"), {"task_id": task_id}))["message"]
+    assert kept["tasks"][task_id]["done"] is False
+
+    done = run(app.mark_done(as_("usr_a"), {"task_id": task_id}))
+    assert done["done"] is True and kept["tasks"][task_id]["done"] is True
+    assert said[-1][0] == "completed"
+    assert run(app.agenda(as_("usr_a"), {}))["open"] == 0
