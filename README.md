@@ -13,6 +13,7 @@
 | כרטיסים | ״רשימת מטלות״ (רשימה אחת) ו״מטלות להיום״ (מכל הרשימות) |
 | חיפוש | מטלות פתוחות ורשימות מופיעות בחיפוש של הבית, רק למי שרשאי לראות אותן |
 | אוטומציות | טריגרים: הגיעה למועד, נוספה, סומנה כבוצעה (אפשר לצמצם לרשימה או לאדם). פעולות: להוסיף מטלה, לסמן כבוצעה |
+| עוזר | "מה יש לי היום?", "תוסיף לקנות חלב מחר", "סמן שסיימתי": מה פתוח, הוספה במשפט וסימון, תמיד בשם מי ששואל |
 
 ## איפה הנתונים
 
@@ -39,4 +40,4 @@ python ../atrium-backend/server/atrium/integrations/sdk/atrium_testkit.py .
 
 # English
 
-Tasks for Atrium: shared or private lists, due dates and times, repeats, a screen, two cards, the house's search, and triggers and actions for automations. Data lives in the house's database through `ctx.store`. Requires an Atrium with integration storage, screens and `audience` (backend branch `claude/project-thread-gce9a3`).
+Tasks for Atrium: shared or private lists, due dates and times, repeats, a screen, two cards, the house's search, and triggers and actions for automations. Data lives in the house's database through `ctx.store`. Requires an Atrium with integration storage, screens and `audience` (Atrium API 2; the assistant tools need the house version that hands integration actions to the assistant).

@@ -321,6 +321,67 @@ class Tasks(Integration):
         return {"results": results[:20]}
 
     # ------------------------------------------------------------------
+    # what the house assistant does with it (plain answers, no blocks)
+    # ------------------------------------------------------------------
+
+    @action("agenda")
+    async def agenda(self, ctx: Context, payload: dict[str, Any]) -> dict[str, Any]:
+        """The open tasks this person may see, for the assistant to read out or reason about."""
+        house = await ctx.house()
+        data = await load(ctx, person(ctx))
+        wanted = _list_named(data, payload.get("list"))
+        rows = []
+        for task_id, task in model.order(list(data.tasks.items())):
+            if task.get("done") or (wanted and task.get("list_id") != wanted):
+                continue
+            rows.append({
+                "task_id": task_id,
+                "title": task.get("title") or "",
+                "list": str((data.lists.get(task.get("list_id") or "") or {}).get("name") or ""),
+                "due": model.due_label(task, house.today),
+                "late": model.status(task, house.today) == "overdue",
+                "starred": bool(task.get("priority")),
+                "notes": task.get("notes") or "",
+            })
+        lists = [{"list": l.get("name") or "", "private": not l.get("shared", True)} for l in data.lists.values()]
+        return {"today": house.today.isoformat(), "lists": lists, "tasks": rows[:100], "open": len(rows)}
+
+    @action("quick_add")
+    async def quick_add(self, ctx: Context, payload: dict[str, Any]) -> dict[str, Any]:
+        """A task said aloud: "לקנות חלב מחר 18:00", read the same way as the box on the screen."""
+        text = str(payload.get("text") or "").strip()
+        if not text:
+            return {"message": "לא נאמר מה להוסיף."}
+        house = await ctx.house()
+        data = await load(ctx, person(ctx))
+        list_id = _list_named(data, payload.get("list")) or data.first_list() or await self._first_list(ctx, data, house.now)
+        title, due, time = model.read_line(text, house.today)
+        task_id = model.new_id("tsk")
+        task = model.new_task(list_id, title, data.person_id, due_date=due, due_time=time, now=stamp(house.now))
+        await ctx.store.put(TASKS, task_id, task)
+        data.tasks[task_id] = task
+        await self.own.emit("created", announce(task_id, task, data.lists, house.today))
+        where = str((data.lists.get(list_id) or {}).get("name") or "")
+        return {"message": f"נוסף ל״{where}״: {title}", "task_id": task_id, "title": title,
+                "due": model.due_label(task, house.today), "list": where}
+
+    @action("mark_done")
+    async def mark_done(self, ctx: Context, payload: dict[str, Any]) -> dict[str, Any]:
+        """Tick a task off (or back on) by its id, as the person asking may see it."""
+        house = await ctx.house()
+        data = await load(ctx, person(ctx))
+        task_id = str(payload.get("task_id") or "")
+        task = data.tasks.get(task_id)
+        if task is None:
+            return {"message": "אין מטלה כזאת ברשימות שלך."}
+        done = payload.get("done")
+        done = True if done is None else str(done).lower() not in ("false", "0", "no", "")
+        if done != bool(task.get("done")):
+            await self._set_done(ctx, data, task_id, task, done, house.now)
+        return {"message": ("סומן כבוצע: " if done else "הוחזר לרשימה: ") + str(task.get("title") or ""),
+                "task_id": task_id, "done": done}
+
+    # ------------------------------------------------------------------
     # what automations do with it
     # ------------------------------------------------------------------
 
@@ -388,6 +449,23 @@ class Tasks(Integration):
             await ctx.emit("due", announce(item["id"], task, lists, now.date()))
             told += 1
         return told
+
+
+def _list_named(data: Data, wanted: Any) -> str:
+    """A list by its id or by its name as said ("קניות"), among those this person may see; "" if none."""
+    wanted = str(wanted or "").strip()
+    if not wanted:
+        return ""
+    if wanted in data.lists:
+        return wanted
+    said = model.fold(wanted)
+    for list_id, lst in data.lists.items():
+        if model.fold(lst.get("name") or "") == said:
+            return list_id
+    for list_id, lst in data.lists.items():
+        if said in model.fold(lst.get("name") or ""):
+            return list_id
+    return ""
 
 
 def _pick(data: Data, wanted: Any) -> str:
